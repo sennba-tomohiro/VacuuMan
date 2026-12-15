@@ -5,6 +5,7 @@
 #include"Source/Actor/Character/Player/Player.h"
 #include"Pause/Pause.h"
 #include"Cage.h"
+#include"SoundManager/SoundManager.h"
 namespace
 {
 	/** ファイルパス*/
@@ -140,6 +141,7 @@ bool Dog::Start()
 	m_player = FindGO<Player>("player");
 	m_cage = FindGO<Cage>("cage");
 	m_pause = FindGO<Pause>("pause");
+	m_soundManager = FindGO<SoundManager>("soundmanager");
 	/** Aボタンの初期化*/
 	m_aButtonSpriteRender.Init(ABUTTON_PATH, ABUTTON_W, ABUTTON_H);
 
@@ -327,9 +329,23 @@ void Dog::Update()
 	/** ポーズ中は犬の動きを止める*/
 	if (m_pause->GetIsPause())
 	{
+		/** 鳴き声は削除せずに一時停止する*/
+		if (m_cryDogSE != nullptr && !m_isCrySEPaused)
+		{
+			m_cryDogSE->Pause();
+			m_isCrySEPaused = true;
+		}
 		return;
 	}
-	
+	/** ポーズから戻ったら続きから再生する*/
+	if (m_isCrySEPaused)
+	{
+		if (m_cryDogSE != nullptr)
+		{
+			m_cryDogSE->Play(true);
+		}
+		m_isCrySEPaused = false;
+	}
 	/**	カウントダウン中は犬が動かないようにする*/
 	if (m_countdown->GetIsCountDown())
 	{
@@ -480,11 +496,20 @@ void Dog::CheckPickUp()
 	/** Aボタンで抱える*/
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
+		if (m_soundManager != nullptr)
+		{
+			m_catchDogSE = m_soundManager->PlayingSE(enCatchDogSE, false);
+		}
 		m_isCarried = true;
 		/** もう抱えているのでAボタンを出さないようにする*/
 		m_iscanPickUp = false;
 		m_carryTimer = 0.0f;
 		m_player->SetIsCarring(true);
+		/** 犬が抱えられている間だけSEを流す*/
+		if (m_soundManager!=nullptr)
+		{
+			m_cryDogSE = m_soundManager->PlayingSE(enCryDogSE, true);
+		}
 	}
 }
 
@@ -525,7 +550,6 @@ void Dog::UpdateAButtonSprite()
 void Dog::UpdateCarried()
 {
 	m_carryTimer += g_gameTime->GetFrameDeltaTime();
-
 	/** プレイヤーの前方ベクトルと右ベクトルを作る*/
 	Vector3 forward = Vector3::AxisZ;
 	Vector3 right = Vector3::AxisX;
@@ -575,7 +599,11 @@ void Dog::CheckPutInCage()
 		m_isCarried = false;
 		m_isCaged = true;
 		m_iscanPutInCage = false;
-
+		/** 犬をケージに格納する際のSEを流す*/
+		if (m_soundManager != nullptr)
+		{
+			m_inCageSE = m_soundManager->PlayingSE(enInCageSE, false);
+		}
 		/** プレイヤーを抱え込んでいる状態から掃除機を持っている状態に戻す*/
 		m_player->SetIsCarring(false);
 		m_player->SetStruggleForce(Vector3::Zero);
@@ -584,7 +612,14 @@ void Dog::CheckPutInCage()
 		m_modelRender.SetScale(CAGED_SCALE);
 		/** -X方向に向かせる*/
 		m_rotation.SetRotationDegY(-90.0f);
+		/** 鳴き声を止めて削除する*/
+		if (m_cryDogSE != nullptr)
+		{
+			DeleteGO(m_cryDogSE);
+			m_cryDogSE = nullptr;
+		}
 	}
+	
 }
 void Dog::Render(RenderContext& rc)
 {

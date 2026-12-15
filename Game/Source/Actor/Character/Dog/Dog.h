@@ -7,6 +7,7 @@ class CountDown;
 class Player;
 class Cage;
 class Pause;
+class SoundManager;
 class Dog : public Character
 {
 public:
@@ -90,6 +91,14 @@ private:
 	Cage* m_cage = nullptr;
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
+	/** サウンドマネージャー*/
+	SoundManager* m_soundManager = nullptr;
+	/** ケージに格納する時のSE*/
+	SoundSource* m_inCageSE = nullptr;
+    /** 犬を持ち上げたときのSE*/
+	SoundSource* m_catchDogSE = nullptr;
+	/** 持ち上げた時の犬が暴れているときのSE*/
+	SoundSource* m_cryDogSE = nullptr;
 	/**Aボタンの画像*/
 	SpriteRender m_aButtonSpriteRender;
 	/** Aボタンを出すか*/
@@ -100,6 +109,8 @@ private:
 	bool m_isCaged = false;
 	/** ケージに入れられる状態かどうか*/
 	bool m_iscanPutInCage = false;
+	/** ポーズで鳴き声を一時停止しているか*/
+	bool m_isCrySEPaused = false;
 	/** 抱えられている間の経過時間*/
 	float m_carryTimer = 0.0f;
 

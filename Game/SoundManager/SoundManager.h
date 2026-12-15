@@ -14,12 +14,18 @@ enum SoundBGM
 
 enum SoundSE
 {
+	/** 犬を捕まえたときのSE*/
+	enCatchDogSE,
 	/**選択SE*/
 	enChoiceSE,
 	/** カウントダウンSE*/
 	enCountDownSE,
+	/** 犬を抱えているときの犬のSE*/
+	enCryDogSE,
 	/** Game開始SE*/
 	enGameStartSE,
+	/** ケージに格納する際のSE*/
+	enInCageSE,
 	/** ポーズに入るときのSE*/
 	enStartPauseSE,
 	/** 吸い込みが完了した時のSE*/

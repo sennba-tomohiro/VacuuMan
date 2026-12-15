@@ -18,9 +18,12 @@ namespace
 	const char* SE_FILE_FORMAT = ".wav";
 	const char* SE_FILENAME_LIST[enSENum] =
 	{
+		"CatchDogSE",
 		"ChoiceSE",
 		"CountDownSE",
+		"CryDogSE",
 		"GameStartSE",
+		"InCageSE",
 		"StartPauseSE",
 		"SuctionSE",
 		"VacuumSE",

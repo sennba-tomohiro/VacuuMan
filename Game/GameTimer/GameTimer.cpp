@@ -25,8 +25,8 @@ namespace
 
 	/** 三桁を描画する画像の大きさ*/
 	const Vector3 DIGIT_SCALE = { 1.0f,1.0f, 1.0f };
-	constexpr float NUMBER_WIDTH = 120.0f;
-	constexpr float NUMBER_HEIGHT = 120.0f;
+	constexpr float NUMBER_WIDTH = 110.0f;
+	constexpr float NUMBER_HEIGHT = 110.0f;
 
 
 	/** ゲームクリアに必要な達成率*/

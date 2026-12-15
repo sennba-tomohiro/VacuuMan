@@ -20,7 +20,7 @@ namespace
 	constexpr float FLOOR_MAX_Z = 1000.0f;
 	/** Yの範囲*/
 	constexpr float FLOOR_Y_MIN = -15.0f;
-	constexpr float FLOOR_Y_MAX = 5.0f;
+	constexpr float FLOOR_Y_MAX = 8.0f;
 
 	/** ゴミの半径(	ゴミの周囲に家具が無いかを調べるときに使う)*/
 	constexpr float TRASH_RADIUS = 20.0f;
@@ -29,7 +29,7 @@ namespace
 	constexpr float DIVIDE_Z = 400.0f; 
 
 	/** 分割線からゴミを離す距離*/
-	constexpr float DIVIDE_MARGIN = 50.0f;
+	constexpr float DIVIDE_MARGIN = 40.0f;
 
 	/** XとZの区画を表す入れ物*/
 	struct AreaInfo

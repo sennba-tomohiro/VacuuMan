@@ -4,8 +4,8 @@ namespace
 {
 	/** 定点カメラの位置*/
 	constexpr float FIXED_CAMERA_POS_X = 0.0f;
-	constexpr float FIXED_CAMERA_POS_Y = 1000.0f;
-	constexpr float FIXED_CAMERA_POS_Z = -550.0f;
+	constexpr float FIXED_CAMERA_POS_Y = 1100.0f;
+	constexpr float FIXED_CAMERA_POS_Z = -500.0f;
 
 	/** 定点カメラの注視点*/
 	constexpr float FIXED_CAMERA_TARGET_X =0.0f;
