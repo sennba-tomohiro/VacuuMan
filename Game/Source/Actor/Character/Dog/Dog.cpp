@@ -64,7 +64,7 @@ namespace
 	constexpr float MOVE_SPEED = 400.0f;
 	/** この距離まで言ったら到達したとみなす*/
 	constexpr float ARRIVE_DIST = 5.0f;
-	/** ランダム移動した後の場所を最低でも300話した場所を目標にする*/
+	/** ランダム移動した後の場所を最低でも300離した場所を目標にする*/
 	constexpr float MIN_TARGET_DIST = 300.0f;
 	/** 到着後に立ち止まる秒数*/
 	constexpr float WAIT_TIME = 1.0f;
@@ -82,7 +82,7 @@ namespace
 	/** 床判定用のレイ*/
 	constexpr float RAY_TOP_Y = 300.0f;
 	constexpr float FLOOR_Y_MIN = -15.0f;
-	constexpr float FLOOR_Y_MAX = 5.0f;
+	constexpr float FLOOR_Y_MAX = 10.0f;
 	/** 目標地点の周囲も調べる*/
 	constexpr float CHECK_RADIUS = 20.0f;
 
@@ -101,7 +101,7 @@ namespace
 	constexpr float DOG_SUCTION_RANGE = 150.0f;
 	constexpr float DOG_SUCTION_HALF_ANGLE_DEG = 60.0f;
 	/** 引っ付く位置の調整*/
-	constexpr float STICK_FRONT = 20.0f;
+	constexpr float STICK_FRONT = 00.0f;
 	constexpr float STICK_HEIGHT = -20.0f;
 	/** 暴れる動き(縦)*/
 	constexpr float STRUGGLE_V_SPEED = 14.0f;    // 縦の揺れの速さ
@@ -239,11 +239,10 @@ void Dog::DecideNextTarget()
 	}
 	/** 向かう区画を取り出して、読み出し位置を決める*/
 	const int areaIndex = m_areaRandom[m_areaRandomIndex];
-	m_areaRandomIndex++;
-	m_lastArea = areaIndex;
 	const DogAreaInfo& area = DOG_AREAS[areaIndex];
 
 	bool found = false;
+
 	for (int i = 0; i < MAX_RETRY; i++)
 	{
 		Vector3 candidate;
@@ -261,7 +260,6 @@ void Dog::DecideNextTarget()
 		Vector3 diff = candidate - m_position;
 		/** Y軸は考慮しない*/
 		diff.y = 0.0f;
-
 		/** 十分離れていれば、この目標地点で決定*/
 		if (diff.Length() < MIN_TARGET_DIST)
 		{
@@ -272,6 +270,10 @@ void Dog::DecideNextTarget()
 		found = true;
 		break;
 	}
+
+	/** 目標が決まった時だけ消費する*/
+	m_areaRandomIndex++;
+	m_lastArea = areaIndex;
 	if (!found)
 	{
 		/** 見つからなければ、今の位置を目標にして短く待ち、次の区画で再抽選する*/
@@ -279,7 +281,6 @@ void Dog::DecideNextTarget()
 		m_waitTimer = 0.1f;
 		return;
 	}
-
 	/** 進行方向を計算*/
 	m_moveDir = m_tagetPos - m_position;
 	m_moveDir.y = 0.0f;
@@ -288,25 +289,19 @@ void Dog::DecideNextTarget()
 
 void Dog::ShuffleAreaRandom()
 {
-	m_areaRandom = { 0,1,2,3,};
+	m_areaRandom = { 0,1,2,3, };
 	for (int i = DOG_AREA_NUM - 1; i > 0; i--)
 	{
 		/** 「重複なしで全員そろった、ランダムな順番」を作るために値を入れ替える*/
 		const int j = rand() % (i + 1);
-
-		int temp = m_areaRandom[i];
-		m_areaRandom[i] = m_areaRandom[j];
-		m_areaRandom[j] = temp;
+		std::swap(m_areaRandom[i], m_areaRandom[j]);
 	}
-		/** 最後に行ったエリアが先頭に来たら、先頭と最後を入れ替えて同じエリアにならないようにする。*/
-		if (m_areaRandom[0] == m_lastArea)
-		{
-			int temp = m_areaRandom[0];
-			m_areaRandom[0] = m_areaRandom[DOG_AREA_NUM - 1];
-			m_areaRandom[DOG_AREA_NUM - 1] = temp;
-		}
-		m_areaRandomIndex = 0;
+	/** 最後に行ったエリアが先頭に来たら、先頭と最後を入れ替えて同じエリアにならないようにする。*/
+	if (m_areaRandom[0] == m_lastArea)
+	{
+		std::swap(m_areaRandom[0], m_areaRandom[DOG_AREA_NUM - 1]);
 	}
+}
 
 
 

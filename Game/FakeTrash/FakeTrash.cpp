@@ -3,7 +3,7 @@
 namespace
 {
 	/** ファイルパス*/
-	const char* FILEPATH = "Assets/modelData/FakeTrash/FakeTrash_GameController.tkm";
+	const char* FILEPATH = "Assets/modelData/FakeTrash/FakeTrash_Feces.tkm";
 	/** 大きさ設定*/
 	const Vector3 SCALE = Vector3(1.0f, 1.0f, 1.0f);
 }
