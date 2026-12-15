@@ -5,6 +5,8 @@
 #include"Source/Actor/Character/Player/Player.h"
 #include"Pause/Pause.h"
 #include"Cage.h"
+#include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
+#include"Source/Actor/Stage/TrashManager.h"
 #include"SoundManager/SoundManager.h"
 namespace
 {
@@ -90,22 +92,17 @@ namespace
 	/*Aボタンの縦・横幅*/
 	constexpr float ABUTTON_W = 100.0f;
 	constexpr float ABUTTON_H = 75.0f;
-
-	/** Aボタンを出す、犬の頭上の高さ*/
-	constexpr float A_BUTTON_OFFSET_Y = 150.0f;
 	/** Aボタンの上下移動の幅*/
 	constexpr float ABUTTAN_MOVE_RANGE = 10.0f;
 	/** Aボタンの上下移動の速さ*/
 	constexpr float ABUTTAN_MOVE_SPEED = 5.0f;
-	/** この距離以内なら持ち上げられる*/
-	constexpr float PICKUP_DIST = 100.0f;
-	/** 抱える位置(プレイヤーの前方・胸の高さ)*/
-	constexpr float CARRY_FRONT = 40.0f;
-	constexpr float CARRY_HEIGHT_FRONT = 70.0f;
-	///** 揺れ(上下)*/
-	//constexpr float CARRY_BOB_SPEED = 12.0f;
-	//constexpr float CARRY_BOB_RANGE = 4.0f;
 
+	/** 吸引範囲(TrashManagerと同じ値)*/
+	constexpr float DOG_SUCTION_RANGE = 150.0f;
+	constexpr float DOG_SUCTION_HALF_ANGLE_DEG = 60.0f;
+	/** 引っ付く位置の調整*/
+	constexpr float STICK_FRONT = 20.0f;
+	constexpr float STICK_HEIGHT = -20.0f;
 	/** 暴れる動き(縦)*/
 	constexpr float STRUGGLE_V_SPEED = 14.0f;    // 縦の揺れの速さ
 	constexpr float STRUGGLE_V_RANGE = 10.0f;    // 縦の揺れ幅(位置)
@@ -142,9 +139,8 @@ bool Dog::Start()
 	m_cage = FindGO<Cage>("cage");
 	m_pause = FindGO<Pause>("pause");
 	m_soundManager = FindGO<SoundManager>("soundmanager");
-	/** Aボタンの初期化*/
-	m_aButtonSpriteRender.Init(ABUTTON_PATH, ABUTTON_W, ABUTTON_H);
 
+	m_aButtonSpriteRender.Init(ABUTTON_PATH, ABUTTON_W, ABUTTON_H);
 	/** キャラコンの初期化*/
 	//m_characterController.Init(COLLISIOM_W, COLLISIOM_H, m_position);
 	/** 立ちアニメーションクリップを読み込む*/
@@ -373,11 +369,8 @@ void Dog::Update()
 		Rotation();
 		/** 走っている間はゴミを落とす処理*/
 		UpdateDropFakeTrash();
-		/** 持ち上げ判定(まだAボタンの処理は無し)*/
-		CheckPickUp();
-		/*m_modelRender.SetPosition(m_position);
-		m_modelRender.SetRotation(m_rotation);
-		m_modelRender.Update();*/
+		/** 掃除機に吸われたか調べる(これが抜けていた)*/
+		CheckSuctionDog();
 	}
 	
 	UpdateAButtonSprite();
@@ -480,73 +473,80 @@ void Dog::PlayAnimation()
 	}
 
 }
-
-void Dog::CheckPickUp()
+void Dog::CheckSuctionDog()
 {
-	m_iscanPickUp = false;
-	/**プレイヤーとの距離*/
-	Vector3 diff = m_player->GetPosition() - m_position;
-	diff.y = 0.0f;
-	/** 抱きかかえられる範囲になっていなかったら*/
-	if (diff.Length() > PICKUP_DIST)
+	/** 掃除機の情報を取得*/
+	if (m_vaccumCleaner == nullptr)
+	{
+		m_vaccumCleaner = FindGO<VaccumCleaner>("vaccumcleaner");
+	}
+	/** トラッシュマネージャーの情報を取得*/
+	if (m_trashManager == nullptr)
+	{
+		m_trashManager = FindGO<TrashManager>("trashmanager");
+	}
+	/** どちらかが存在していないなら処理を飛ばす*/
+	if (m_vaccumCleaner == nullptr || m_trashManager == nullptr)
 	{
 		return;
 	}
-	m_iscanPickUp = true;
-	/** Aボタンで抱える*/
-	if (g_pad[0]->IsTrigger(enButtonA))
+	/** 吸引していない、または所持数が最大なら吸えない*/
+	if (!m_player->IsSuctioning() || m_trashManager->IsHeldMax())
 	{
-		if (m_soundManager != nullptr)
-		{
-			m_catchDogSE = m_soundManager->PlayingSE(enCatchDogSE, false);
-		}
-		m_isCarried = true;
-		/** もう抱えているのでAボタンを出さないようにする*/
-		m_iscanPickUp = false;
-		m_carryTimer = 0.0f;
-		m_player->SetIsCarring(true);
-		/** 犬が抱えられている間だけSEを流す*/
-		if (m_soundManager!=nullptr)
-		{
-			m_cryDogSE = m_soundManager->PlayingSE(enCryDogSE, true);
-		}
+		return;
+	}
+
+	/** 高さを無視して、距離と角度を調べる*/
+	Vector3 toDog = m_position - m_vaccumCleaner->GetSuctionPosition();
+	toDog.y = 0.0f;
+	/** 吸引範囲に入っていなかったら吸い込めないようにする*/
+	if (toDog.Length() > DOG_SUCTION_RANGE)
+	{
+		return;
+	}
+
+	toDog.Normalize();
+	Vector3 dir = m_vaccumCleaner->GetSuctionDirection();
+	/** Y軸は考慮しない*/
+	dir.y = 0.0f;
+	dir.Normalize();
+	if (toDog.Dot(dir) < cosf(Math::DegToRad(DOG_SUCTION_HALF_ANGLE_DEG)))
+	{
+		return;
+	}
+	/** 引っ付いている状態*/
+	m_isCarried = true;
+	/** プレイヤーに犬が引っ付いたことを伝える*/
+	m_player->SetIsDogStuck(true);
+	m_carryTimer = 0.0f;
+	if (m_soundManager != nullptr)
+	{
+		m_catchDogSE = m_soundManager->PlayingSE(enCatchDogSE, false);
+		m_cryDogSE = m_soundManager->PlayingSE(enCryDogSE, true);
 	}
 }
 
-
 void Dog::UpdateAButtonSprite()
 {
-	/** 犬を抱えていてAボタンのUIが出ていたらUIを隠す*/
-	if (m_cage != nullptr)
+	if (m_cage == nullptr)
 	{
-		m_cage->SetIsHideIcon(m_iscanPutInCage);
+		return;
 	}
-	if (!m_iscanPickUp&&!m_iscanPutInCage)
+	/** Aボタンを出す間はケージのアイコンを隠す*/
+	m_cage->SetIsHideIcon(m_iscanPutInCage);
+	if (!m_iscanPutInCage)
 	{
-		/** 非表示になったらリセットする。次に出すときは基準位置から動くようにする*/
 		m_abuttanTimer = 0.0f;
 		return;
 	}
 	m_abuttanTimer += g_gameTime->GetFrameDeltaTime();
-	/** 格納できるときはケージの上に、持ち上げてられるときは犬の頭上にAボタンを出す*/
-	Vector3 worldPos;
-	if (m_iscanPutInCage)
-	{
-		worldPos = m_cage->GetButtonPosition();
-	}
-	else
-	{
-		worldPos = m_position;
-		worldPos.y += A_BUTTON_OFFSET_Y;
-	}
+
 	Vector2 screenPos;
-	g_camera3D->CalcScreenPositionFromWorldPosition(screenPos, worldPos);
-	/** 画面上の座標に揺れを足す*/
+	g_camera3D->CalcScreenPositionFromWorldPosition(screenPos, m_cage->GetButtonPosition());
 	screenPos.y += sinf(m_abuttanTimer * ABUTTAN_MOVE_SPEED) * ABUTTAN_MOVE_RANGE;
 	m_aButtonSpriteRender.SetPosition(Vector3(screenPos.x, screenPos.y, 0.0f));
 	m_aButtonSpriteRender.Update();
 }
-
 void Dog::UpdateCarried()
 {
 	m_carryTimer += g_gameTime->GetFrameDeltaTime();
@@ -563,9 +563,9 @@ void Dog::UpdateCarried()
 	/** 犬が振れている方向(プレイヤーの右方向 × 揺れ)にプレイヤーを押す*/
 	m_player->SetStruggleForce(right * (hSin * STRUGGLE_PUSH_POWER));
 
-	/** 位置: 胸の前を基準に、横に揺らす*/
-	m_position = m_player->GetPosition() + forward * CARRY_FRONT;
-	m_position.y += CARRY_HEIGHT_FRONT;
+	/** 位置: 掃除機の吸い込み口に引っ付ける*/
+	m_position = m_vaccumCleaner->GetSuctionPosition() + m_vaccumCleaner->GetSuctionDirection() * STICK_FRONT;
+	m_position.y += STICK_HEIGHT;
 	m_position += right * (hSin * STRUGGLE_H_RANGE);
 
 	/** 回転: プレイヤーの向きを基準にする
@@ -604,9 +604,8 @@ void Dog::CheckPutInCage()
 		{
 			m_inCageSE = m_soundManager->PlayingSE(enInCageSE, false);
 		}
-		/** プレイヤーを抱え込んでいる状態から掃除機を持っている状態に戻す*/
-		m_player->SetIsCarring(false);
-		m_player->SetStruggleForce(Vector3::Zero);
+		/** 犬が掃除器に引っ付いている状態を直す*/
+		m_player->SetIsDogStuck(false);
 		/** 犬をケージの中に移動させる*/
 		m_position = m_cage->GetStorePosition();
 		m_modelRender.SetScale(CAGED_SCALE);
@@ -624,7 +623,7 @@ void Dog::CheckPutInCage()
 void Dog::Render(RenderContext& rc)
 {
 	m_modelRender.Draw(rc);
-	if (m_iscanPickUp||m_iscanPutInCage)
+	if (m_iscanPutInCage)
 	{
 		m_aButtonSpriteRender.Draw(rc);
 	}

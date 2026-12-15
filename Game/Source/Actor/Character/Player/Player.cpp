@@ -131,8 +131,8 @@ void Player::Update()
 
 void Player::UpdateSuctionState()
 {
-	/** ステートが1かつRTボタンが押されている間かつ犬を抱えている間は吸い込めない*/
-	const bool isPressRT = !m_isCarrying&&g_pad[0]->IsPress(enButtonRB2);
+	/** ステートが1かつRTボタンが押されている間かつ犬が引っ付いていたら吸い込めない*/
+	const bool isPressRT = !m_isDogStuck&&g_pad[0]->IsPress(enButtonRB2);
 	m_isSuctioning =isPressRT;
 
 
@@ -187,14 +187,14 @@ void Player::Move()
 	Vector3 moveDir = forward * stickL.z + right * stickL.x;
 	moveDir *= 300.0f;
 	/** 犬を抱えている間は移動速度を遅くする*/
-	if (m_isCarrying)
+	if (m_isDogStuck)
 	{
 		moveDir *= CARRY_SPEED;
 	}
 	m_moveSpeed = moveDir;
 	/** 犬が暴れる力を一時的に足す(Execute の後で戻す)*/
 	Vector3 pushed = Vector3::Zero;
-	if (m_isCarrying)
+	if (m_isDogStuck)
 	{
 		pushed = m_struggleForce;
 		m_moveSpeed.x += pushed.x;

@@ -8,6 +8,8 @@ class Player;
 class Cage;
 class Pause;
 class SoundManager;
+class VaccumCleaner;
+class TrashManager;
 class Dog : public Character
 {
 public:
@@ -51,8 +53,8 @@ private:
 	void UpdateDropFakeTrash();
 	/** 区画をランダムに移動する処理*/
 	void ShuffleAreaRandom();
-	/** 犬を持ち上げられるかどうか調べる関数*/
-	void CheckPickUp();
+	/** 掃除機の吸引が犬に当たったか調べる関数*/
+	void CheckSuctionDog();
 	/** Aボタンの表示位置を犬の頭上に合わせる*/
 	void UpdateAButtonSprite();
 	/**犬を抱えている間の処理*/
@@ -91,6 +93,10 @@ private:
 	Cage* m_cage = nullptr;
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
+	/** 掃除機*/
+	VaccumCleaner* m_vaccumCleaner = nullptr;
+	/** トラッシュマネージャー*/
+	TrashManager* m_trashManager = nullptr;
 	/** サウンドマネージャー*/
 	SoundManager* m_soundManager = nullptr;
 	/** ケージに格納する時のSE*/

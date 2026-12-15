@@ -32,34 +32,18 @@ public:
 	{
 		return m_rotation;
 	}
-
-	/** 犬を抱えている状態かどうか*/
-	bool IsCarring()const
+	/** 掃除機に犬が引っ付いているかを設定する*/
+	void SetIsDogStuck(bool isStuck)
 	{
-		return m_isCarrying;
-	}
-
-	/** 抱えている状態を設定*/
-	void SetIsCarring(bool isCarring)
-	{
-		m_isCarrying = isCarring;
-		/** 犬を下ろしたら押す力をリセットする*/
-		if (!isCarring)
+		m_isDogStuck = isStuck;
+		/** 犬が離れたら押す力をリセットする*/
+		if (!isStuck)
 		{
 			m_struggleForce = Vector3::Zero;
 		}
-		if (m_vaccumCleaner != nullptr)
-		{
-			m_vaccumCleaner->SetIsDraw(!isCarring);
-			/** 抱えた瞬間吸引エフェクトが残らないように止めておく*/
-			if (isCarring)
-			{
-				m_vaccumCleaner->StopSuction();
-			}
-		}
 	}
 
-	/** 犬が暴れる力を設定(抱えている間だけ有効)*/
+	/** 犬が暴れる力を設定(犬が引っ付いている間だけ有効)*/
 	void SetStruggleForce(const Vector3& force)
 	{
 		m_struggleForce = force;
@@ -114,8 +98,8 @@ private:
 	bool m_isSuctioning = false;
 	/**前フレームの吸引状態*/
 	bool m_isPrevSuctioning = false;
-	/** 犬を抱えているか*/
-	bool m_isCarrying = false;
+	/**掃除機に犬が引っ付いているか*/
+	bool m_isDogStuck = false;
 	/** 犬が暴れてプレイヤーを押す力*/
 	Vector3 m_struggleForce = Vector3::Zero;
 };

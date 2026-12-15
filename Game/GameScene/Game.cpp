@@ -94,11 +94,6 @@ bool Game::LoadStepByStep()
 		m_score = NewGO<Score>(0, "score");
 		/** ロード中に表示できないようにするために非アクティブにする*/
 		m_score->Deactivate();
-		m_initStep = InitStep::Dog;
-		break;
-		/** 犬*/
-	case Game::InitStep::Dog:
-		m_dog = NewGO<Dog>(0, "dog");
 		m_initStep = InitStep::TrashManager;
 		break;
 		/** トラッシュマネージャー*/
@@ -111,8 +106,13 @@ bool Game::LoadStepByStep()
 		if (m_trashManager->LoadStepByStep())
 		{
 			/** 分割生成が終わったらstepを次に進める*/
-			m_initStep = InitStep::TrashBox;
+			m_initStep = InitStep::Dog;
 		}
+		break;
+		/** 犬*/
+	case Game::InitStep::Dog:
+		m_dog = NewGO<Dog>(0, "dog");
+		m_initStep = InitStep::TrashBox;
 		break;
 		/** トラッシュボックス*/
 	case Game::InitStep::TrashBox:
