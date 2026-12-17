@@ -4,7 +4,7 @@
 #include"CountDown/CountDown.h"
 #include"Source/Actor/Character/Player/Player.h"
 #include"Pause/Pause.h"
-#include"Cage.h"
+#include"Cage/Cage.h"
 #include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
 #include"Source/Actor/Stage/TrashManager.h"
 #include"SoundManager/SoundManager.h"
@@ -342,6 +342,8 @@ void Dog::Update()
 	{
 		return;
 	}
+	/** 吸い込まれた糞の後片付け(犬の状態に関係なく行う)*/
+	RemoveAbsorbedFakeTrash();
 	/** ケージに入っている間はアニメーションの更新だけ行う*/
 	if (m_isCaged)
 	{
@@ -485,8 +487,8 @@ void Dog::CheckSuctionDog()
 	{
 		return;
 	}
-	/** 吸引していない、または所持数が最大なら吸えない*/
-	if (!m_player->IsSuctioning() || m_trashManager->IsHeldMax())
+	/** 吸引していない、または所持数が最大、または掃除器が故障していたら吸えないようにする*/
+	if (!m_player->IsSuctioning() || m_trashManager->IsHeldMax()||m_vaccumCleaner->IsBroken())
 	{
 		return;
 	}
@@ -614,6 +616,22 @@ void Dog::CheckPutInCage()
 		}
 	}
 	
+}
+
+void Dog::RemoveAbsorbedFakeTrash()
+{
+	for (auto it = m_fakeTrashList.begin(); it != m_fakeTrashList.end();)
+	{
+		if ((*it)->IsAbsorbed())
+		{
+			DeleteGO(*it);
+			it = m_fakeTrashList.erase(it);
+		}
+		else
+		{
+			++it;
+		}
+	}
 }
 void Dog::Render(RenderContext& rc)
 {

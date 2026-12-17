@@ -27,8 +27,12 @@ namespace
 	const Vector3 VACCUM_OFFSET = Vector3(30.0f, 40.0f, 40.0f);
 	/** モーションブレンドの数値*/
 	constexpr float ANIMATION_INTERPOLATE_TIME = 0.3f;
+	/** 掃除機を使用しているときの移動速度*/
+	constexpr float VACUUMCLEANER_USED = 0.7f;
 	/** 犬を抱えているときの移動速度*/
-	constexpr float CARRY_SPEED = 0.7f;
+	constexpr float CARRY_SPEED = 0.5f;
+	/** 偽ゴミを吸ったときの移動速度*/
+	constexpr float SUCTIONFAKE_SPEED = 0.3f;
 }
 
 Player::Player()
@@ -131,8 +135,14 @@ void Player::Update()
 
 void Player::UpdateSuctionState()
 {
-	/** ステートが1かつRTボタンが押されている間かつ犬が引っ付いていたら吸い込めない*/
-	const bool isPressRT = !m_isDogStuck&&g_pad[0]->IsPress(enButtonRB2);
+	/** ステートが1かつ、
+	RTボタンが押されている間かつ、
+	犬が引っ付いるかつ、
+	掃除器が故障していたら
+	吸い込めない*/
+	const bool isPressRT = !m_isDogStuck
+		&&!m_vaccumCleaner->IsBroken()
+		&&g_pad[0]->IsPress(enButtonRB2);
 	m_isSuctioning =isPressRT;
 
 
@@ -155,7 +165,7 @@ void Player::UpdateSuctionState()
 	else
 	{
 		m_vaccumCleaner->StopSuction();
-		/** 離した瞬間SEを止める*/
+		/** 吸引をやめた瞬間(離した・故障した)にSEを止める*/
 		if(m_isPrevSuctioning&&m_soundManager!=nullptr)
 		{
 			m_soundManager->StopSE(m_VacuumSE);
@@ -186,10 +196,20 @@ void Player::Move()
 	/** 入力量を反映*/
 	Vector3 moveDir = forward * stickL.z + right * stickL.x;
 	moveDir *= 300.0f;
+	/** 掃除機を使っているときも移動速度を落とす*/
+	if (m_isSuctioning)
+	{
+		moveDir *= VACUUMCLEANER_USED;
+	}
 	/** 犬を抱えている間は移動速度を遅くする*/
 	if (m_isDogStuck)
 	{
 		moveDir *= CARRY_SPEED;
+	}
+	/** 偽ゴミを吸ってしまったら移動速度を低下させる*/
+	if (m_vaccumCleaner->IsBroken())
+	{
+		moveDir *= SUCTIONFAKE_SPEED;
 	}
 	m_moveSpeed = moveDir;
 	/** 犬が暴れる力を一時的に足す(Execute の後で戻す)*/

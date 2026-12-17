@@ -299,6 +299,11 @@ void TrashManager::UpdateSuction()
 	{
 		return;
 	}
+	/**故障中だったらごみを吸えないようにする*/
+	if (vaccum->IsBroken())
+	{
+		return;
+	}
 	/** プレイヤーがいる場所に分割エフェクトを表示するために情報を取得する*/
 	Stage* stage = FindGO<Stage>("stage");
 	Player* player = FindGO<Player>("player");

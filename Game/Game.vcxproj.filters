@@ -64,6 +64,9 @@
     <Filter Include="CountDown">
       <UniqueIdentifier>{e4762de8-4bde-4da1-99cd-edabf58e17d6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Cage">
+      <UniqueIdentifier>{be854564-856b-4b9c-a2f0-0ca73ab80f55}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -150,7 +153,9 @@
       <Filter>CountDown</Filter>
     </ClCompile>
     <ClCompile Include="Mission.cpp" />
-    <ClCompile Include="Cage.cpp" />
+    <ClCompile Include="Cage\Cage.cpp">
+      <Filter>Cage</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -236,6 +241,8 @@
       <Filter>CountDown</Filter>
     </ClInclude>
     <ClInclude Include="Mission.h" />
-    <ClInclude Include="Cage.h" />
+    <ClInclude Include="Cage\Cage.h">
+      <Filter>Cage</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

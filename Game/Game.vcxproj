@@ -223,7 +223,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Cage.cpp" />
+    <ClCompile Include="Cage\Cage.cpp" />
     <ClCompile Include="CleanRate\CleanRate.cpp" />
     <ClCompile Include="CountDown\CountDown.cpp" />
     <ClCompile Include="EffectManager\EffectManager.cpp" />
@@ -260,7 +260,7 @@
     <ClCompile Include="TrashBox\TrashBox.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Cage.h" />
+    <ClInclude Include="Cage\Cage.h" />
     <ClInclude Include="CleanRate\CleanRate.h" />
     <ClInclude Include="CountDown\CountDown.h" />
     <ClInclude Include="EffectManager\EffectManager.h" />

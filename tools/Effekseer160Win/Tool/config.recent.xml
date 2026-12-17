@@ -1,7 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Recent>
-  <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_division.efkefc</File>
-  <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_Secure.efkefc</File>
   <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_Division.efkefc</File>
   <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_InErea.efkefc</File>
   <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_Division_UpperLeft2.efkefc</File>
@@ -10,4 +8,6 @@
   <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_Division_LowerRight.efkefc</File>
   <File>C:/Git/VacuuMan/Game/Assets/Effect/Stage_Division_LowerLeft.efkefc</File>
   <File>C:/Git/VacuuMan/Game/Assets/Effect/Vaccum_Suction.efkefc</File>
+  <File>C:/Git/VacuuMan/Game/Assets/Effect/TrashEffect_Normal.efkefc</File>
+  <File>C:/Git/VacuuMan/Game/Assets/Effect/TrashEffect_NotSuction.efkefc</File>
 </Recent>

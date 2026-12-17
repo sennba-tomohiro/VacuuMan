@@ -9,6 +9,8 @@ namespace
 	Vector3 SCALE = Vector3(1.0f, 1.0f, 1.0f);
 	/** 吸い込みエフェクトの大きさ*/
 	const Vector3 SUCTIOM_EFFECT_SCALE = Vector3(20.0f, 10.0f, 20.0f);
+	/** 故障している時間*/
+	constexpr float BREAK_TIME = 5.0f;
 }
 
 VaccumCleaner::~VaccumCleaner()
@@ -28,7 +30,7 @@ bool VaccumCleaner::Start()
 
 void VaccumCleaner::StartSuction()
 {
-	if (m_isSucking)
+	if(m_isSucking || IsBroken())
 	{
 		return;
 	}
@@ -78,7 +80,7 @@ void VaccumCleaner::UpdateSuctionEffect()
 
 void VaccumCleaner::Update()
 {
-	
+	UpdateBreak();
 	/** ポジションの更新*/
 	m_modelRender.SetPosition(m_position);
 	/** 回転の更新*/
@@ -110,12 +112,26 @@ Vector3 VaccumCleaner::GetSuctionDirection()const
 	return dir;
 }
 
-void VaccumCleaner::Render(RenderContext& rc)
+void VaccumCleaner::Break()
 {
-	/** 犬を抱えていたら描画をしない*/
-	if (!m_isDraw)
+	m_breakTimer = BREAK_TIME;
+	/** 吸い込みエフェクトを止める(故障中に吸っている見た目にならないように)*/
+	StopSuction();
+}
+
+void VaccumCleaner::UpdateBreak()
+{
+	if (m_breakTimer <= 0.0f)
 	{
 		return;
 	}
+	m_breakTimer -= g_gameTime->GetFrameDeltaTime();
+	if (m_breakTimer < 0.0f)
+	{
+		m_breakTimer = 0.0f;
+	}
+}
+void VaccumCleaner::Render(RenderContext& rc)
+{
 	m_modelRender.Draw(rc);
 }

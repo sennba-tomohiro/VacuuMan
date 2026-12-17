@@ -61,6 +61,8 @@ private:
 	void UpdateCarried();
 	/** ケージに入れられる状態か調べて、Aボタンで格納する関数*/
 	void CheckPutInCage();
+	/** 吸い込まれた偽ゴミをリストから外して削除する*/
+	void RemoveAbsorbedFakeTrash();
 	/** 区画をめぐる順番(これは4個で固定なのでarrayを使う)*/
 	std::array<int, 4> m_areaRandom = { 0,1,2,3 };
 

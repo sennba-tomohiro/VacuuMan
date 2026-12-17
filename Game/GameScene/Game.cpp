@@ -13,7 +13,7 @@
 #include"TrashBox/TrashBox.h"
 #include"HeldTrashUI/HeldTrashUI.h"
 #include"CountDown/CountDown.h";
-#include"Cage.h"
+#include"Cage/Cage.h"
 
 Game::Game()
 {

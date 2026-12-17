@@ -26,12 +26,11 @@ public:
 		m_modelRender.SetRotation(rotation);
 	}
 
-	/** 描画するかどうか*/
-	void SetIsDraw(bool isDraw)
-	{
-		m_isDraw = isDraw;
-	}
 
+	/** 掃除機を故障させる*/
+	void Break();
+	/** 故障中か*/
+	bool IsBroken() const { return m_breakTimer > 0.0f; }
 public:
 	/** 吸い込む口のワールド座標*/
 	Vector3 GetSuctionPosition()const;
@@ -45,6 +44,9 @@ private:
 	/** 吸い込みエフェクトの位置と向きを更新*/
 	void UpdateSuctionEffect();
 
+	/** 故障タイマーの更新*/
+	void UpdateBreak();
+
 private:
 	/** 掃除機のモデル*/
 	ModelRender m_modelRender;
@@ -56,9 +58,10 @@ private:
 	EffectEmitter* m_vaccumEffect = nullptr;
 	/** ノズル位置*/
 	Vector3 m_nozzleOffset = Vector3(-30.0f, 0.0f, 0.0f);
+	/** 吸い込みエフェクトが出ているかどうか*/
 	bool m_isSucking = false;
-	/** 描画するかどうかのフラグ*/
-	bool m_isDraw = true;
+	/** 故障の残り時間(秒)。0より大きい間は吸えない*/
+	float m_breakTimer = 0.0f;
 
 };
 
