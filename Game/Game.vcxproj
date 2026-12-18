@@ -249,7 +249,7 @@
     <ClCompile Include="Source\Actor\Stage\Stage.cpp" />
     <ClCompile Include="Source\Actor\Stage\Trash.cpp" />
     <ClCompile Include="Source\Actor\Stage\TrashManager.cpp" />
-    <ClCompile Include="Source\Actor\VaccumCleaner\VaccumCleaner.cpp" />
+    <ClCompile Include="Source\Actor\VacuumCleaner\VacuumCleaner.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -285,7 +285,7 @@
     <ClInclude Include="Source\Actor\Stage\Stage.h" />
     <ClInclude Include="Source\Actor\Stage\Trash.h" />
     <ClInclude Include="Source\Actor\Stage\TrashManager.h" />
-    <ClInclude Include="Source\Actor\VaccumCleaner\VaccumCleaner.h" />
+    <ClInclude Include="Source\Actor\VacuumCleaner\VacuumCleaner.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Transform\Transform.h" />

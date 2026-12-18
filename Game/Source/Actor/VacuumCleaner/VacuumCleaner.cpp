@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "VaccumCleaner.h"
+#include "VacuumCleaner.h"
 #include"EffectManager/EffectManager.h"
 
 namespace
@@ -13,11 +13,11 @@ namespace
 	constexpr float BREAK_TIME = 5.0f;
 }
 
-VaccumCleaner::~VaccumCleaner()
+VacuumCleaner::~VacuumCleaner()
 {
 	StopSuction();
 }
-bool VaccumCleaner::Start()
+bool VacuumCleaner::Start()
 {
 	m_modelRender.Init(FILEPATH);
 	m_modelRender.SetScale(SCALE);
@@ -28,57 +28,57 @@ bool VaccumCleaner::Start()
 }
 
 
-void VaccumCleaner::StartSuction()
+void VacuumCleaner::StartSuction()
 {
 	if(m_isSucking || IsBroken())
 	{
 		return;
 	}
 	/** 吸い込みエフェクトを生成*/
-	m_vaccumEffect = NewGO<EffectEmitter>(0, "vaccumsuction");
-	m_vaccumEffect->Init(static_cast<int>(EffectID::EffectID_VaccumSuction));
-	m_vaccumEffect->SetScale(SUCTIOM_EFFECT_SCALE);
-	m_vaccumEffect->SetPosition(GetSuctionPosition());
-	m_vaccumEffect->SetRotation(m_rotation);
-	m_vaccumEffect->Play();
-	m_vaccumEffect->Update();
+	m_vacuumEffect = NewGO<EffectEmitter>(0, "vaccumsuction");
+	m_vacuumEffect->Init(static_cast<int>(EffectID::EffectID_VaccumSuction));
+	m_vacuumEffect->SetScale(SUCTIOM_EFFECT_SCALE);
+	m_vacuumEffect->SetPosition(GetSuctionPosition());
+	m_vacuumEffect->SetRotation(m_rotation);
+	m_vacuumEffect->Play();
+	m_vacuumEffect->Update();
 	m_isSucking = true;
 }
 
-void VaccumCleaner::StopSuction()
+void VacuumCleaner::StopSuction()
 {
-	if (m_vaccumEffect != nullptr)
+	if (m_vacuumEffect != nullptr)
 	{
-		if (!m_vaccumEffect->IsDead())
+		if (!m_vacuumEffect->IsDead())
 		{
-			m_vaccumEffect->Stop();
+			m_vacuumEffect->Stop();
 			
 		}
-		m_vaccumEffect = nullptr;
+		m_vacuumEffect = nullptr;
 	}
 	m_isSucking = false;
 }
 
 
-void VaccumCleaner::UpdateSuctionEffect()
+void VacuumCleaner::UpdateSuctionEffect()
 {
-	if (m_vaccumEffect == nullptr)
+	if (m_vacuumEffect == nullptr)
 	{
 		return;
 	}
 
 	/** エフェクトが勝手に消えていたら状態をもとに戻す*/
-	if (m_vaccumEffect->IsDead())
+	if (m_vacuumEffect->IsDead())
 	{
-		m_vaccumEffect = nullptr;
+		m_vacuumEffect = nullptr;
 		m_isSucking = false;
 		return;
 	}
-	m_vaccumEffect->SetPosition(GetSuctionPosition());
-	m_vaccumEffect->SetRotation(m_rotation);
+	m_vacuumEffect->SetPosition(GetSuctionPosition());
+	m_vacuumEffect->SetRotation(m_rotation);
 }
 
-void VaccumCleaner::Update()
+void VacuumCleaner::Update()
 {
 	UpdateBreak();
 	/** ポジションの更新*/
@@ -93,7 +93,7 @@ void VaccumCleaner::Update()
 
 }
 
-Vector3 VaccumCleaner::GetSuctionPosition()const
+Vector3 VacuumCleaner::GetSuctionPosition()const
 {
 	Vector3 offset = m_nozzleOffset;
 	/** 掃除機の向きに合わせて回転させる*/
@@ -104,7 +104,7 @@ Vector3 VaccumCleaner::GetSuctionPosition()const
 
 
 
-Vector3 VaccumCleaner::GetSuctionDirection()const
+Vector3 VacuumCleaner::GetSuctionDirection()const
 {
 	/** Z方向(奥方向に吸い込む)*/
 	Vector3 dir = Vector3(0.0f, 0.0f, 1.0f);
@@ -112,14 +112,14 @@ Vector3 VaccumCleaner::GetSuctionDirection()const
 	return dir;
 }
 
-void VaccumCleaner::Break()
+void VacuumCleaner::Break()
 {
 	m_breakTimer = BREAK_TIME;
 	/** 吸い込みエフェクトを止める(故障中に吸っている見た目にならないように)*/
 	StopSuction();
 }
 
-void VaccumCleaner::UpdateBreak()
+void VacuumCleaner::UpdateBreak()
 {
 	if (m_breakTimer <= 0.0f)
 	{
@@ -131,7 +131,7 @@ void VaccumCleaner::UpdateBreak()
 		m_breakTimer = 0.0f;
 	}
 }
-void VaccumCleaner::Render(RenderContext& rc)
+void VacuumCleaner::Render(RenderContext& rc)
 {
 	m_modelRender.Draw(rc);
 }

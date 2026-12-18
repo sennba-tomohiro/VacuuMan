@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include"Source/Actor/Actor.h"
-class VaccumCleaner : public Actor
+class VacuumCleaner : public Actor
 {
 public:
 
-	VaccumCleaner() {};
-	~VaccumCleaner();
+	VacuumCleaner() {};
+	~VacuumCleaner();
 
 public:
 	bool Start()override;
@@ -55,7 +55,7 @@ private:
 	/** 掃除機の回転*/
 	Quaternion m_rotation = Quaternion::Identity;
 	/** 掃除機吸い込みエフェクト*/
-	EffectEmitter* m_vaccumEffect = nullptr;
+	EffectEmitter* m_vacuumEffect = nullptr;
 	/** ノズル位置*/
 	Vector3 m_nozzleOffset = Vector3(-30.0f, 0.0f, 0.0f);
 	/** 吸い込みエフェクトが出ているかどうか*/

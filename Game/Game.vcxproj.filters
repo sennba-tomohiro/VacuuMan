@@ -25,9 +25,6 @@
     <Filter Include="GameCamera">
       <UniqueIdentifier>{d3222c44-277b-402c-bf9e-1d40d55854f3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Actor\VaccumCleaner">
-      <UniqueIdentifier>{413e5bd0-3a7a-4e8b-99df-88ac2a5d3d5c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\Actor\Character\Dog">
       <UniqueIdentifier>{e374ce42-ce78-4d95-bed8-b6449e48cd30}</UniqueIdentifier>
     </Filter>
@@ -67,6 +64,9 @@
     <Filter Include="Cage">
       <UniqueIdentifier>{be854564-856b-4b9c-a2f0-0ca73ab80f55}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Actor\VacuumCleaner">
+      <UniqueIdentifier>{413e5bd0-3a7a-4e8b-99df-88ac2a5d3d5c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -97,9 +97,6 @@
     </ClCompile>
     <ClCompile Include="Source\Actor\Stage\Trash.cpp">
       <Filter>Source\Actor\Stage</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Actor\VaccumCleaner\VaccumCleaner.cpp">
-      <Filter>Source\Actor\VaccumCleaner</Filter>
     </ClCompile>
     <ClCompile Include="Source\Actor\Character\Dog\Dog.cpp">
       <Filter>Source\Actor\Character\Dog</Filter>
@@ -156,6 +153,9 @@
     <ClCompile Include="Cage\Cage.cpp">
       <Filter>Cage</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Actor\VacuumCleaner\VacuumCleaner.cpp">
+      <Filter>Source\Actor\VacuumCleaner</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -185,9 +185,6 @@
     </ClInclude>
     <ClInclude Include="Source\Actor\Stage\Trash.h">
       <Filter>Source\Actor\Stage</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Actor\VaccumCleaner\VaccumCleaner.h">
-      <Filter>Source\Actor\VaccumCleaner</Filter>
     </ClInclude>
     <ClInclude Include="Source\Actor\Character\Dog\Dog.h">
       <Filter>Source\Actor\Character\Dog</Filter>
@@ -243,6 +240,9 @@
     <ClInclude Include="Mission.h" />
     <ClInclude Include="Cage\Cage.h">
       <Filter>Cage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Actor\VacuumCleaner\VacuumCleaner.h">
+      <Filter>Source\Actor\VacuumCleaner</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

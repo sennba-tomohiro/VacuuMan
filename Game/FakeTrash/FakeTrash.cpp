@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "FakeTrash.h"
 #include"Source/Actor/Character/Player/Player.h"
-#include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
+#include"Source/Actor/VacuumCleaner/VacuumCleaner.h"
 #include"Pause/Pause.h"
 namespace
 {
@@ -52,22 +52,22 @@ void FakeTrash::Update()
 void FakeTrash::UpdateSuction()
 {
 	/** 必要なオブジェクトたちを見つける*/
-	if (m_vaccumCleaner == nullptr)
+	if (m_vacuumCleaner == nullptr)
 	{
-		m_vaccumCleaner = FindGO<VaccumCleaner>("vaccumcleaner");
+		m_vacuumCleaner = FindGO<VacuumCleaner>("vacuumcleaner");
 	}
-	if (m_player == nullptr || m_vaccumCleaner == nullptr)
+	if (m_player == nullptr || m_vacuumCleaner == nullptr)
 	{
 		return;
 	}
 	/** 吸引していない、または故障中なら何も起きない*/
-	if (!m_player->IsSuctioning() || m_vaccumCleaner->IsBroken())
+	if (!m_player->IsSuctioning() || m_vacuumCleaner->IsBroken())
 	{
 		return;
 	}
 
-	const Vector3 nozzlePos = m_vaccumCleaner->GetSuctionPosition();
-	const Vector3 suctionDir = m_vaccumCleaner->GetSuctionDirection();
+	const Vector3 nozzlePos = m_vacuumCleaner->GetSuctionPosition();
+	const Vector3 suctionDir = m_vacuumCleaner->GetSuctionDirection();
 	const Vector3 toFake = m_position - nozzlePos;
 	const float distance = toFake.Length();
 
@@ -75,7 +75,7 @@ void FakeTrash::UpdateSuction()
 	if (distance <= ABSORB_DISTANCE)
 	{
 		m_isAbsorbed = true;
-		m_vaccumCleaner->Break();
+		m_vacuumCleaner->Break();
 		/** 故障SEを鳴らす場合はここに書く*/
 		return;
 	}

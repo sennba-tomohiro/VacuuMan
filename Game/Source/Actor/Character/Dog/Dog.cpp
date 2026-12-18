@@ -5,7 +5,7 @@
 #include"Source/Actor/Character/Player/Player.h"
 #include"Pause/Pause.h"
 #include"Cage/Cage.h"
-#include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
+#include"Source/Actor/VacuumCleaner/VacuumCleaner.h"
 #include"Source/Actor/Stage/TrashManager.h"
 #include"SoundManager/SoundManager.h"
 namespace
@@ -473,9 +473,9 @@ void Dog::PlayAnimation()
 void Dog::CheckSuctionDog()
 {
 	/** 掃除機の情報を取得*/
-	if (m_vaccumCleaner == nullptr)
+	if (m_vacuumCleaner == nullptr)
 	{
-		m_vaccumCleaner = FindGO<VaccumCleaner>("vaccumcleaner");
+		m_vacuumCleaner = FindGO<VacuumCleaner>("vacuumcleaner");
 	}
 	/** トラッシュマネージャーの情報を取得*/
 	if (m_trashManager == nullptr)
@@ -483,18 +483,18 @@ void Dog::CheckSuctionDog()
 		m_trashManager = FindGO<TrashManager>("trashmanager");
 	}
 	/** どちらかが存在していないなら処理を飛ばす*/
-	if (m_vaccumCleaner == nullptr || m_trashManager == nullptr)
+	if (m_vacuumCleaner == nullptr || m_trashManager == nullptr)
 	{
 		return;
 	}
 	/** 吸引していない、または所持数が最大、または掃除器が故障していたら吸えないようにする*/
-	if (!m_player->IsSuctioning() || m_trashManager->IsHeldMax()||m_vaccumCleaner->IsBroken())
+	if (!m_player->IsSuctioning() || m_trashManager->IsHeldMax()||m_vacuumCleaner->IsBroken())
 	{
 		return;
 	}
 
 	/** 高さを無視して、距離と角度を調べる*/
-	Vector3 toDog = m_position - m_vaccumCleaner->GetSuctionPosition();
+	Vector3 toDog = m_position - m_vacuumCleaner->GetSuctionPosition();
 	toDog.y = 0.0f;
 	/** 吸引範囲に入っていなかったら吸い込めないようにする*/
 	if (toDog.Length() > DOG_SUCTION_RANGE)
@@ -503,7 +503,7 @@ void Dog::CheckSuctionDog()
 	}
 
 	toDog.Normalize();
-	Vector3 dir = m_vaccumCleaner->GetSuctionDirection();
+	Vector3 dir = m_vacuumCleaner->GetSuctionDirection();
 	/** Y軸は考慮しない*/
 	dir.y = 0.0f;
 	dir.Normalize();
@@ -561,7 +561,7 @@ void Dog::UpdateCarried()
 	m_player->SetStruggleForce(right * (hSin * STRUGGLE_PUSH_POWER));
 
 	/** 位置: 掃除機の吸い込み口に引っ付ける*/
-	m_position = m_vaccumCleaner->GetSuctionPosition() + m_vaccumCleaner->GetSuctionDirection() * STICK_FRONT;
+	m_position = m_vacuumCleaner->GetSuctionPosition() + m_vacuumCleaner->GetSuctionDirection() * STICK_FRONT;
 	m_position.y += STICK_HEIGHT;
 	m_position += right * (hSin * STRUGGLE_H_RANGE);
 

@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Source/Actor/Character/Character.h"
-#include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
+#include"Source/Actor/VacuumCleaner/VacuumCleaner.h"
 /**　プレイヤークラス*/
 class Pause;
 class CountDown;
@@ -56,7 +56,7 @@ public:
 
 private:
 	/** 持っている掃除機*/
-	VaccumCleaner* m_vaccumCleaner = nullptr;
+	VacuumCleaner* m_vaccumCleaner = nullptr;
 
 	/** 掃除機を持つ位置(プレイヤーから見たオフセット)*/
 	void UpdateVaccumCleaner();

@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Player.h"
-#include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
+#include"Source/Actor/VacuumCleaner/VacuumCleaner.h"
 #include"Pause/Pause.h"
 #include"CountDown/CountDown.h"
 #include"SoundManager/SoundManager.h"
@@ -76,7 +76,7 @@ bool Player::Start()
 	m_playerModelRender.Update();
 
 	/** 掃除機を生成*/
-	m_vaccumCleaner = NewGO<VaccumCleaner>(0, "vaccumcleaner");
+	m_vaccumCleaner = NewGO<VacuumCleaner>(0, "vacuumcleaner");
 
 	m_pause = FindGO<Pause>("pause");
 	m_countdown = FindGO<CountDown>("countdown");

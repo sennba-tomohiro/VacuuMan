@@ -8,7 +8,7 @@ class Player;
 class Cage;
 class Pause;
 class SoundManager;
-class VaccumCleaner;
+class VacuumCleaner;
 class TrashManager;
 class Dog : public Character
 {
@@ -96,7 +96,7 @@ private:
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
 	/** 掃除機*/
-	VaccumCleaner* m_vaccumCleaner = nullptr;
+	VacuumCleaner* m_vacuumCleaner = nullptr;
 	/** トラッシュマネージャー*/
 	TrashManager* m_trashManager = nullptr;
 	/** サウンドマネージャー*/

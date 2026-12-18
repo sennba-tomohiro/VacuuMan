@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "TrashManager.h"
-#include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
+#include"Source/Actor/VacuumCleaner/VacuumCleaner.h"
 #include"Stage.h"
 #include"Source/Actor/Character/Player/Player.h"
 #include"Score/Score.h"
@@ -294,7 +294,7 @@ void TrashManager::Update()
 
 void TrashManager::UpdateSuction()
 {
-	VaccumCleaner* vaccum = FindGO<VaccumCleaner>("vaccumcleaner");
+	VacuumCleaner* vaccum = FindGO<VacuumCleaner>("vacuumcleaner");
 	if (vaccum == nullptr)
 	{
 		return;

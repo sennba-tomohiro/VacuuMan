@@ -1,6 +1,6 @@
 ﻿#pragma once
 class Player;
-class VaccumCleaner;
+class VacuumCleaner;
 class Pause;
 class FakeTrash : public IGameObject
 {
@@ -39,7 +39,7 @@ private:
 	/** プレイヤー*/
 	Player* m_player = nullptr;
 	/** 掃除機*/
-	VaccumCleaner* m_vaccumCleaner = nullptr;
+	VacuumCleaner* m_vacuumCleaner = nullptr;
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
 	/** 吸い込まれた後は何もしない・描画しない*/
